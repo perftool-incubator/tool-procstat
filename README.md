@@ -21,6 +21,10 @@ Procstat periodically snapshots `/proc` files during test execution. The default
 
 ## Configuration
 
+The start script accepts two parameters:
+- `--files <list>` — Comma-separated list of /proc files to collect (default: `interrupts,vmstat,slabinfo,softirqs,meminfo,schedstat,net/softnet_stat,net/snmp,net/udp`)
+- `--interval <seconds>` — Collection interval in seconds (default: `3`)
+
 ## CDM metrics
 
 The post-processor emits the following metrics into `source: procstat`:
@@ -46,10 +50,6 @@ The post-processor emits the following metrics into `source: procstat`:
 | `udp-socket-drops-sec` | throughput | (global) | best-effort: delta of the per-socket `drops` column summed across `net/udp` rows; only meaningful while the socket set is stable (socket churn makes the raw sum go backwards, in which case the interval is skipped) |
 
 `procstat-start` defaults to collecting `net/snmp` and `net/udp` in addition to the original file set. The global counters have an empty `names` breakout, like the iperf metrics.
-
-The start script accepts two parameters:
-- `--files <list>` — Comma-separated list of /proc files to collect (default: `interrupts,vmstat,slabinfo,softirqs,meminfo,schedstat,net/softnet_stat,net/snmp,net/udp`)
-- `--interval <seconds>` — Collection interval in seconds (default: `3`)
 
 ## Integration
 
