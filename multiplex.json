@@ -1,7 +1,7 @@
 {
     "presets": {
         "defaults" : [
-            { "arg": "files", "vals": ["interrupts,vmstat,slabinfo,softirqs,meminfo,schedstat,net/softnet_stat"] },
+            { "arg": "files", "vals": ["interrupts,vmstat,slabinfo,softirqs,meminfo,schedstat,net/softnet_stat,net/snmp,net/udp"] },
             { "arg": "interval", "vals": ["3"] }
         ]
     },
