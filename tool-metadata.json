@@ -5,12 +5,12 @@
     }
   },
   "tool": "procstat",
-  "description": "Periodic snapshots of a configurable set of /proc files. Interrupt counts and net/softnet_stat are parsed into per-CPU CDM metrics; the remaining files (vmstat, slabinfo, softirqs, meminfo, schedstat by default) are kept only as raw periodic snapshots.",
+  "description": "Periodic snapshots of a configurable set of /proc files. Interrupt counts and net/softnet_stat are parsed into per-CPU CDM metrics; net/snmp and net/udp are parsed into host-global CDM metrics; the remaining files (vmstat, slabinfo, softirqs, meminfo, schedstat by default) are kept only as raw periodic snapshots. udp-socket-drops-sec is best-effort: it is the delta of the summed per-socket drops column and is only meaningful while the socket set is stable.",
   "cdm_indexed": true,
   "cdm_sources": [
     {
       "source": "procstat",
-      "types": ["interrupts-sec", "processed-sec", "dropped-sec", "time-squeeze-sec"]
+      "types": ["interrupts-sec", "processed-sec", "dropped-sec", "time-squeeze-sec", "udp-in-datagrams-sec", "udp-in-errors-sec", "udp-rcvbuf-errors-sec", "udp-no-ports-sec", "udp-sndbuf-errors-sec", "udp-mem-errors-sec", "ip-in-delivers-sec", "ip-in-discards-sec", "ip-in-hdr-errors-sec", "tcp-in-segs-sec", "tcp-out-segs-sec", "tcp-retrans-segs-sec", "udp-socket-drops-sec"]
     }
   ],
   "output_files": [
@@ -20,6 +20,8 @@
     "proc/meminfo",
     "proc/schedstat",
     "proc/interrupts",
-    "proc/net/softnet_stat"
+    "proc/net/softnet_stat",
+    "proc/net/snmp",
+    "proc/net/udp"
   ]
 }
